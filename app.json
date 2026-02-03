@@ -1,0 +1,12 @@
+{
+    "db": {
+        "host": "81.30.192.126",
+        "port": 5553,
+        "user": "postgres",
+        "password": "lexemaMaster0895",
+        "database": "alex_test2"
+    },
+    "bot": "5227217392:AAE4kCtjBZkHv3TdYwE1OAdIZX6GbqGF8vM",
+    "appPort": 3333,
+    "DebugMode": true
+}
