@@ -17,6 +17,7 @@ async function SqlQuery(query, res_index = null) {
         await client.end()
         return res_index === null ? res.rows : res[res_index].rows;
     } catch (err) {
+        console.error(err);
         throw new Error('SqlQuery error');
     }
     return null;

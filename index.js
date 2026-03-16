@@ -57,15 +57,21 @@ async function start() {
         try {
             console.log('\n  bot.on(\'contact\'  --------------------- \n');
             const userId = msg.chat.id;
-            let phone = msg.contact.phone_number;//.replaceAll(' ', '').replaceAll('-', '').replaceAll('+7', '');
-            //let state = await sql_provider.GetUserState(msg.chat.id);
+            if (userId > 0){
+                let phone = msg.contact.phone_number;//.replaceAll(' ', '').replaceAll('-', '').replaceAll('+7', '');
+                //let state = await sql_provider.GetUserState(msg.chat.id);
 
-            const allClients = await SqlQuery('select "SetTgPhone"(\'' + phone + '\', \'' + userId + '\')');
+                const allClients = await SqlQuery('select "SetTgPhone"(\'' + phone + '\', \'' + userId + '\')');
 
-            if (allClients.length > 0 && allClients[0].SetTgPhone != null) {
-                let message_result = await bot.sendMessage(userId, 'Добрый день, ' + allClients[0].SetTgPhone);
-            } else {
-                let message_result = await bot.sendMessage(userId, 'Добрый день, номер телефона не найден в базе');
+                if (allClients.length > 0 && allClients[0].SetTgPhone != null) {
+                    let message_result = await bot.sendMessage(userId, 'Добрый день, ' + allClients[0].SetTgPhone, {
+                        reply_markup: {
+                            remove_keyboard: true // Удаляем клавиатуру
+                        }
+                    });
+                } else {
+                    let message_result = await bot.sendMessage(userId, 'Добрый день, номер телефона не найден в базе');
+                }
             }
         }
         catch (ex) {
